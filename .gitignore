@@ -1,0 +1,59 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+*.egg
+.venv/
+venv/
+env/
+
+# Node
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Electron
+out/
+release/
+
+# Vite
+app/renderer/dist/
+
+# SQLite
+*.db
+*.sqlite
+*.sqlite3
+
+# Audio cache
+audio_cache/
+*.wav
+*.mp3
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Environment
+.env
+.env.local
+
+# Fish Speech model weights
+fish-speech/
+*.pt
+*.bin
+*.safetensors
+
+# Logs
+*.log
+logs/

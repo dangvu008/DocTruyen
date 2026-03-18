@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NarrateStudio — Thiết Kế Phần Mềm Đọc Truyện</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,400;1,700&family=IBM+Plex+Mono:wght@300;400;500&family=Crimson+Pro:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #1a1410;
+  --paper: #f5f0e8;
+  --paper2: #ede7d5;
+  --paper3: #e4dcc8;
+  --sepia: #8b6914;
+  --sepia-light: #c49a3a;
+  --sepia-pale: #f0e2b8;
+  --rust: #b84a2e;
+  --forest: #2d5a3d;
+  --slate: #3a4a5c;
+  --muted: #6b5e4a;
+  --faint: #a09078;
+  --border: #d4c8b0;
+  --border-dark: #b8a888;
+  --v1: #b84a2e;
+  --v2: #2d5a3d;
+  --v3: #3a4a5c;
+  --v4: #8b6914;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Crimson Pro', Georgia, serif;
+  background: var(--paper);
+  color: var(--ink);
+  line-height: 1.75;
+  overflow-x: hidden;
+}
+body::before {
+  content: '';
+  position: fixed; inset: 0;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none; z-index: 999;
+  opacity: 0.6;
+}
+.container { max-width: 1080px; margin: 0 auto; padding: 0 2.5rem; }
+.masthead {
+  min-height: 100vh;
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 6rem 0 4rem;
+  position: relative;
+  border-bottom: 2px solid var(--border-dark);
+  background: linear-gradient(180deg, var(--paper) 0%, var(--paper2) 100%);
+}
+.masthead-ornament {
+  text-align: center;
+  font-size: 1rem;
+  color: var(--sepia);
+  letter-spacing: 0.5em;
+  margin-bottom: 2.5rem;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.6rem;
+  text-transform: uppercase;
+}
+.masthead-rule {
+  display: flex; align-items: center; gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+.masthead-rule::before, .masthead-rule::after {
+  content: ''; flex: 1;
+  height: 1px; background: var(--border-dark);
+}
+.masthead-rule span { font-size: 1.2rem; color: var(--sepia); }
+.masthead h1 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(3.5rem, 9vw, 7.5rem);
+  font-weight: 900;
+  line-height: 0.88;
+  letter-spacing: -0.02em;
+  text-align: center;
+  margin-bottom: 0.8rem;
+  color: var(--ink);
+}
+.masthead h1 em { font-style: italic; color: var(--sepia); }
+.masthead-subtitle {
+  text-align: center;
+  font-size: 1.25rem;
+  color: var(--muted);
+  font-style: italic;
+  max-width: 560px;
+  margin: 1.5rem auto 3rem;
+  font-weight: 300;
+}
+.masthead-meta { display: flex; justify-content: center; gap: 3rem; flex-wrap: wrap; }
+.meta-item { text-align: center; }
+.meta-val {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: var(--ink);
+  display: block;
+}
+.meta-label {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.62rem;
+  color: var(--faint);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.tag-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem; margin: 2.5rem 0; }
+.tag {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.06em;
+  padding: 0.3rem 0.85rem;
+  border: 1px solid;
+  border-radius: 1px;
+}
+.tag-ink   { border-color: var(--ink); color: var(--ink); }
+.tag-rust  { border-color: var(--rust); color: var(--rust); background: rgba(184,74,46,0.06); }
+.tag-forest{ border-color: var(--forest); color: var(--forest); background: rgba(45,90,61,0.06); }
+.tag-sepia { border-color: var(--sepia); color: var(--sepia); background: rgba(139,105,20,0.07); }
+.tag-slate { border-color: var(--slate); color: var(--slate); background: rgba(58,74,92,0.07); }
+section { padding: 5rem 0; border-bottom: 1px solid var(--border); }
+.section-num {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--faint);
+  margin-bottom: 0.6rem;
+}
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 700;
+  line-height: 1.1;
+  margin-bottom: 0.4rem;
+  color: var(--ink);
+}
+.section-title em { font-style: italic; color: var(--sepia); }
+.section-desc {
+  font-size: 1.05rem;
+  color: var(--muted);
+  font-style: italic;
+  max-width: 540px;
+  margin-bottom: 3.5rem;
+  font-weight: 300;
+}
+</style>
+</head>
+<body>
+
+<div class="masthead">
+  <div class="container">
+    <div class="masthead-ornament">Tài Liệu Thiết Kế — Phiên bản 1.0 — 2025</div>
+    <div class="masthead-rule"><span>✦</span></div>
+    <h1>Narrate<em>Studio</em></h1>
+    <p class="masthead-subtitle">Phần mềm đọc truyện desktop với nhiều giọng nhân vật, tự động phân tích hội thoại và tổng hợp giọng AI chất lượng cao.</p>
+    <div class="tag-row">
+      <span class="tag tag-rust">Fish Audio TTS</span>
+      <span class="tag tag-forest">NLP Phân tích hội thoại</span>
+      <span class="tag tag-sepia">Voice Cloning</span>
+      <span class="tag tag-slate">Electron Desktop</span>
+      <span class="tag tag-ink">EPUB · PDF · TXT · Web scrape</span>
+    </div>
+    <div class="masthead-meta">
+      <div class="meta-item"><span class="meta-val">4+</span><span class="meta-label">Giọng nhân vật</span></div>
+      <div class="meta-item"><span class="meta-val">3</span><span class="meta-label">Nguồn nội dung</span></div>
+      <div class="meta-item"><span class="meta-val">Auto</span><span class="meta-label">Phân vai hội thoại</span></div>
+      <div class="meta-item"><span class="meta-val">1:7</span><span class="meta-label">TTS Real-time factor</span></div>
+    </div>
+  </div>
+</div>
+
+<section>
+  <div class="container">
+    <div class="section-num">Xem file gốc đầy đủ trong tài liệu người dùng cung cấp</div>
+    <h2 class="section-title">Tài liệu tham khảo<br><em>thiết kế gốc</em></h2>
+    <p class="section-desc">Đây là phiên bản rút gọn. File HTML gốc chứa đầy đủ: kiến trúc 3 tầng, pipeline 6 bước, UI mockup, NLP engine, data model, module structure, thách thức kỹ thuật, roadmap 4 giai đoạn, và tech stack chi tiết.</p>
+  </div>
+</section>
+
+</body>
+</html>

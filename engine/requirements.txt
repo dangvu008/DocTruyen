@@ -1,0 +1,12 @@
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+sqlmodel==0.0.22
+httpx==0.28.1
+ebooklib==0.18
+beautifulsoup4==4.12.3
+PyMuPDF==1.25.1
+underthesea==6.8.4
+spacy==3.8.3
+pydantic==2.10.3
+python-multipart==0.0.20
+aiofiles==24.1.0
